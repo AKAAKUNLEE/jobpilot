@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jobpilot"
+version = "1.0.0"
+description = "求职自动驾驶：从选岗到复盘的自动化求职工作流（Skill / MCP / CLI 三形态）"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "AKUNLEE" }]
+keywords = ["job", "job-hunting", "interview", "resume", "career", "mcp", "agent", "求职", "面试"]
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.0"]
+
+[project.scripts]
+jp = "jobpilot.cli:main"
+jp-mcp = "jobpilot.server:main"
+
+[tool.setuptools.packages.find]
+include = ["jobpilot*"]
